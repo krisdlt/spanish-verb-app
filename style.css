@@ -1,0 +1,416 @@
+:root {
+  --ink: #121212;
+  --paper: #fdfaf5;
+  --line: #e2ddd0;
+  --muted: #767368;
+
+  --blue: #a9d8e6;
+  --blue-text: #0d4a5c;
+  --orange: #f5a623;
+  --orange-text: #7a4d05;
+  --yellow: #ffd452;
+  --yellow-text: #6b4e00;
+  --green: #5b8c3a;
+  --green-text: #1f3812;
+  --green-light: #dfeed2;
+  --darkgreen: #14401f;
+  --darkgreen-text: #ffffff;
+
+  --good: #2e6b1f;
+  --good-bg: #e6f0e0;
+  --bad: #a63b1f;
+  --bad-bg: #fbeae4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.topbar {
+  position: relative;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  padding: 18px 16px 14px;
+  text-align: center;
+}
+
+.masthead-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.masthead-subtitle {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.game-tile {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: none;
+  border-radius: 28px;
+  padding: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.game-tile.color-blue { background: var(--blue); }
+.game-tile.color-green { background: var(--green-light); }
+
+.game-icon {
+  width: 52%;
+  height: 52%;
+  border-radius: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.game-tile.color-blue .game-icon { background: var(--blue-text); }
+.game-tile.color-green .game-icon { background: var(--green); }
+
+.game-icon svg {
+  width: 56%;
+  height: 56%;
+}
+
+.game-tile-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.game-tile.color-blue .game-tile-label { color: var(--blue-text); }
+.game-tile.color-green .game-tile-label { color: var(--green-text); }
+
+.back-btn {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  color: var(--muted);
+}
+
+.tense-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  -webkit-overflow-scrolling: touch;
+}
+
+.tense-tab {
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tense-tab[disabled] {
+  color: var(--muted);
+  background: #f1efe8;
+  border-color: #f1efe8;
+  cursor: default;
+}
+
+.tense-tab.active {
+  border-color: var(--ink);
+}
+
+.tense-tab.color-blue.active { background: var(--blue); color: var(--blue-text); }
+.tense-tab.color-orange.active { background: var(--orange); color: var(--orange-text); }
+.tense-tab.color-yellow.active { background: var(--yellow); color: var(--yellow-text); }
+.tense-tab.color-green.active { background: var(--green); color: white; }
+.tense-tab.color-darkgreen.active { background: var(--darkgreen); color: var(--darkgreen-text); }
+
+main {
+  padding: 32px 24px 48px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.verb-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 40px 28px;
+}
+
+.hint-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hint-btn:hover,
+.hint-btn.active {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+
+.hint-panel {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.verb-heading {
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.verb-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.verb-translation {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.verb-meta {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.tense-label {
+  width: fit-content;
+  margin: 18px auto 20px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #f1efe8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tense-label.color-blue { background: var(--blue); color: var(--blue-text); }
+.tense-label.color-orange { background: var(--orange); color: var(--orange-text); }
+.tense-label.color-yellow { background: var(--yellow); color: var(--yellow-text); }
+.tense-label.color-green { background: var(--green); color: white; }
+.tense-label.color-darkgreen { background: var(--darkgreen); color: var(--darkgreen-text); }
+
+.chart-table {
+  width: 100%;
+}
+
+.chart-table tbody tr:first-child th,
+.chart-table tbody tr:first-child td {
+  border-top: 2px solid var(--ink);
+}
+
+.chart-table td:last-child {
+  width: 60%;
+}
+
+.chart-table td input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.chart-table td input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.chart-table tr.correct td input {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+  font-weight: 600;
+}
+
+.chart-table tr.incorrect td input {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.chart-table .answer {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--bad);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.actions button {
+  flex: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+  padding: 12px 44px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 4px 8px;
+}
+
+.btn-secondary:hover {
+  color: var(--ink);
+}
+
+.score {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rule-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+
+.rule-card .tense-label {
+  margin: 0 0 20px;
+}
+
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rule-table th,
+.rule-table td,
+.chart-table th,
+.chart-table td {
+  padding: 10px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.rule-table thead th,
+.chart-table thead th {
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+.rule-table tbody th,
+.chart-table tbody th {
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.rule-table tbody td {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.rule-table tbody tr:last-child th,
+.rule-table tbody tr:last-child td,
+.chart-table tbody tr:last-child th,
+.chart-table tbody tr:last-child td {
+  border-bottom: none;
+}

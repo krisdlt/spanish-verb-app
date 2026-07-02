@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Spanish Verb Practice</title>
+<meta name="theme-color" content="#111111" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <button type="button" class="back-btn" id="backBtn" hidden aria-label="Back to home">‹</button>
+  <div class="masthead">
+    <div class="masthead-title">Verbos</div>
+    <div class="masthead-subtitle">Spanish verb practice</div>
+  </div>
+</header>
+
+<div id="homeView">
+  <main>
+    <div class="game-grid">
+      <button type="button" class="game-tile color-blue" data-view="quiz">
+        <span class="game-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"></polyline></svg>
+        </span>
+        <span class="game-tile-label">Quiz</span>
+      </button>
+      <button type="button" class="game-tile color-green" data-view="practice">
+        <span class="game-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        </span>
+        <span class="game-tile-label">Practice</span>
+      </button>
+    </div>
+  </main>
+</div>
+
+<div id="quizView" hidden>
+  <nav class="tense-tabs" id="tenseTabs"></nav>
+
+  <main>
+    <section class="verb-card" id="verbCard">
+      <button type="button" class="hint-btn" id="hintBtn" aria-label="Show hint">?</button>
+      <div class="verb-heading">
+        <div class="verb-name" id="verbName">—</div>
+        <div class="verb-translation" id="verbTranslation"></div>
+      </div>
+      <div class="verb-meta" id="verbMeta"></div>
+      <div class="tense-label" id="tenseLabel"></div>
+      <div class="hint-panel" id="hintPanel" hidden></div>
+
+      <form id="quizForm" autocomplete="off">
+        <table class="chart-table" id="chart"></table>
+        <div class="actions">
+          <button type="submit" id="checkBtn" class="btn-primary">Check</button>
+          <button type="button" id="newVerbBtn" class="btn-secondary">New verb</button>
+        </div>
+      </form>
+
+      <div class="score" id="score"></div>
+    </section>
+  </main>
+</div>
+
+<div id="practiceView" hidden>
+  <main>
+    <div class="rule-list" id="ruleList"></div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
